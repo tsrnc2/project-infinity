@@ -24,6 +24,7 @@
   const ethCopy = document.querySelector("#eth-copy");
   const btcCopy = document.querySelector("#btc-copy");
   const btcUri = document.querySelector("#btc-uri");
+  const closedNote = document.querySelector("#crypto-closed-note");
 
   if (!ethAddress || !btcAddress) {
     return;
@@ -42,14 +43,24 @@
     ethCopy.addEventListener("click", () => copyAddress("eth", ethStatus));
     btcCopy.addEventListener("click", () => copyAddress("btc", btcStatus));
     btcUri.addEventListener("click", openBitcoinUri);
+
+    [ethAmount, ethConnect, ethSend, ethCopy].forEach((control) => {
+      control.disabled = !isConfigured("eth");
+    });
+    [btcAmount, btcUri, btcCopy].forEach((control) => {
+      control.disabled = !isConfigured("btc");
+    });
+    if (closedNote) {
+      closedNote.hidden = isConfigured("eth") || isConfigured("btc");
+    }
   }
 
   function renderAddress(asset, target, status) {
     const wallet = CRYPTO_WALLETS[asset];
     if (!isConfigured(asset)) {
-      target.textContent = `${asset.toUpperCase()} wallet address not configured`;
+      target.textContent = "Not open yet";
       target.classList.add("is-missing");
-      setStatus(status, `Set ${asset.toUpperCase()} address in crypto.js before going live.`, true);
+      setStatus(status, `${asset.toUpperCase()} giving is not open yet.`, true);
       return;
     }
 
@@ -60,7 +71,7 @@
 
   async function connectEthereumWallet() {
     if (!isConfigured("eth")) {
-      setStatus(ethStatus, "Add the real ETH recipient address in crypto.js first.", true);
+      setStatus(ethStatus, "ETH giving is not open yet.", true);
       return;
     }
     if (!window.ethereum) {
@@ -83,7 +94,7 @@
 
   async function prepareEthereumDonation() {
     if (!isConfigured("eth")) {
-      setStatus(ethStatus, "Add the real ETH recipient address in crypto.js first.", true);
+      setStatus(ethStatus, "ETH giving is not open yet.", true);
       return;
     }
     if (!window.ethereum) {
@@ -134,7 +145,7 @@
 
   async function copyAddress(asset, status) {
     if (!isConfigured(asset)) {
-      setStatus(status, `Add the real ${asset.toUpperCase()} address in crypto.js first.`, true);
+      setStatus(status, `${asset.toUpperCase()} giving is not open yet.`, true);
       return;
     }
 
@@ -148,7 +159,7 @@
 
   function openBitcoinUri() {
     if (!isConfigured("btc")) {
-      setStatus(btcStatus, "Add the real BTC recipient address in crypto.js first.", true);
+      setStatus(btcStatus, "BTC giving is not open yet.", true);
       return;
     }
 

@@ -1261,6 +1261,11 @@
     }
 
     const verification = createVerificationState(form, fields);
+    Object.values(verification).forEach((channel) => {
+      if (channel.panel) {
+        channel.panel.hidden = !isVerificationAvailable(channel);
+      }
+    });
 
     loadSavedIntention(fields, storageKey);
     ensureAssignedPseudonym(fields);
@@ -1376,8 +1381,7 @@
         requestEndpoint: form.dataset.emailCodeEndpoint || "",
         verifyEndpoint: form.dataset.emailVerifyEndpoint || "",
         verified: false,
-        verifiedValue: "",
-        demoCode: ""
+        verifiedValue: ""
       },
       phone: {
         type: "phone",
@@ -1392,10 +1396,25 @@
         requestEndpoint: form.dataset.phoneCodeEndpoint || "",
         verifyEndpoint: form.dataset.phoneVerifyEndpoint || "",
         verified: false,
-        verifiedValue: "",
-        demoCode: ""
+        verifiedValue: ""
       }
     };
+  }
+
+  // Codes are only asked for when a service exists to both send and check them.
+  function isVerificationAvailable(channel) {
+    return Boolean(channel.requestEndpoint && channel.verifyEndpoint);
+  }
+
+  function isVerificationSatisfied(channel) {
+    return !isVerificationAvailable(channel)
+      || (channel.verified && channel.verifiedValue === channel.valueField.value.trim());
+  }
+
+  function verificationLine(channel) {
+    return isVerificationAvailable(channel)
+      ? [`${channel.label} verified: ${channel.verified ? "yes" : "no"}`]
+      : [];
   }
 
   async function requestVerificationCode(channel, status) {
@@ -1406,31 +1425,24 @@
 
     setVerificationBusy(channel, true);
     try {
-      if (channel.requestEndpoint) {
-        const response = await fetch(channel.requestEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({ type: channel.type, value })
-        });
-        if (!response.ok) {
-          throw new Error(`${channel.label} code request failed with status ${response.status}`);
-        }
-        channel.demoCode = "";
-        channel.status.textContent = `${channel.label} code sent. Enter the code to verify.`;
-        status.textContent = `${channel.label} verification code sent.`;
-      } else {
-        channel.demoCode = createVerificationCode();
-        channel.status.textContent = `Demo mode code: ${channel.demoCode}. Configure ${channel.type} endpoints for live delivery.`;
-        status.textContent = `${channel.label} demo verification code generated.`;
+      const response = await fetch(channel.requestEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ type: channel.type, value })
+      });
+      if (!response.ok) {
+        throw new Error(`${channel.label} code request failed with status ${response.status}`);
       }
+      channel.status.textContent = `${channel.label} code sent. Enter the code to verify.`;
+      status.textContent = `${channel.label} verification code sent.`;
       channel.verified = false;
       channel.verifiedValue = "";
       updateVerificationState(channel);
     } catch (error) {
-      channel.status.textContent = `${channel.label} code could not be sent. Try again or check the endpoint.`;
+      channel.status.textContent = `${channel.label} code could not be sent. Please try again later.`;
       status.textContent = `${channel.label} verification failed to start.`;
     } finally {
       setVerificationBusy(channel, false);
@@ -1450,21 +1462,16 @@
 
     setVerificationBusy(channel, true);
     try {
-      if (channel.verifyEndpoint) {
-        const response = await fetch(channel.verifyEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({ type: channel.type, value, code })
-        });
-        if (!response.ok) {
-          throw new Error(`${channel.label} code verification failed with status ${response.status}`);
-        }
-      } else if (code !== channel.demoCode) {
-        channel.status.textContent = "Code does not match the current demo code.";
-        return;
+      const response = await fetch(channel.verifyEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ type: channel.type, value, code })
+      });
+      if (!response.ok) {
+        throw new Error(`${channel.label} code verification failed with status ${response.status}`);
       }
 
       channel.verified = true;
@@ -1506,7 +1513,6 @@
     }
     channel.verified = false;
     channel.verifiedValue = "";
-    channel.demoCode = "";
     if (channel.codeField) {
       channel.codeField.value = "";
     }
@@ -1530,10 +1536,6 @@
     if (channel.verifyButton) {
       channel.verifyButton.disabled = busy;
     }
-  }
-
-  function createVerificationCode() {
-    return String(randomInt(0, 999999)).padStart(6, "0");
   }
 
   function ensureAssignedPseudonym(fields) {
@@ -1570,12 +1572,12 @@
       return false;
     }
 
-    if (!verification.email.verified || verification.email.verifiedValue !== fields.email.value.trim()) {
+    if (!isVerificationSatisfied(verification.email)) {
       status.textContent = "Verify your email before signing up.";
       return false;
     }
 
-    if (!verification.phone.verified || verification.phone.verifiedValue !== fields.phone.value.trim()) {
+    if (!isVerificationSatisfied(verification.phone)) {
       status.textContent = "Verify your phone number before signing up.";
       return false;
     }
@@ -1601,7 +1603,7 @@
       serviceInterest: fields.serviceInterest.value.trim(),
       emailVerified: Boolean(verification.email.verified),
       phoneVerified: Boolean(verification.phone.verified),
-      verificationMode: verification.email.verifyEndpoint && verification.phone.verifyEndpoint ? "endpoint" : "local-demo-or-partial-endpoint",
+      verificationMode: isVerificationAvailable(verification.email) && isVerificationAvailable(verification.phone) ? "endpoint" : "none",
       consent: Boolean(fields.consent?.checked),
       kind: registrationKind,
       source: "homepage-membership-signup",
@@ -1646,9 +1648,9 @@
     const body = encodeURIComponent([
       `Name: ${fields.name.value.trim()}`,
       `Email: ${fields.email.value.trim()}`,
-      `Email verified: ${verification.email.verified ? "yes" : "no"}`,
+      ...verificationLine(verification.email),
       `Phone: ${fields.phone.value.trim()}`,
-      `Phone verified: ${verification.phone.verified ? "yes" : "no"}`,
+      ...verificationLine(verification.phone),
       `Preferred public name: ${fields.preferredName.value.trim() || "not provided"}`,
       `Assigned member pseudonym: ${fields.assignedPseudonym.value.trim() || "not assigned"}`,
       `Membership path: ${fields.membershipPath.value || "not selected"}`,

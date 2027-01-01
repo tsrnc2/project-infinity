@@ -28,16 +28,16 @@ Additional pages:
 
 ## Notes
 
-- Replace the placeholder ETH and BTC wallet addresses in `crypto.js` before accepting live crypto donations.
+- Replace the placeholder ETH and BTC wallet addresses in `crypto.js` before accepting live crypto donations. Until then the donation page says crypto giving is not open and its crypto buttons are switched off.
 - The podcast page includes sectioned three-speaker generated episode audio files with personal-life check-ins, an original geometric rhythm intro, integrated emotional moments, natural hesitations, subtle park ambience, an original free-use transition soundtrack, non-destructive master-track manifests, a recurring closing statement, transcript links, and `podcast.xml` RSS feed metadata; update feed base URLs if a custom domain replaces GitHub Pages.
 - The podcast production workflow, tool stack, research notes, publishing checklist, and growth plan are documented in `docs/podcast-production-pipeline.md`; professional voice-provider setup is in `docs/professional-voice-generation.md`, and human recording requirements are in `docs/human-podcast-recording-guide.md`.
 - Run `python3 tools/podcast_qc.py --root .` before publishing podcast changes to validate RSS enclosure sizes, durations, audio files, and transcripts.
 - Run `python3 tools/podcast_loudness_report.py --root .` to check published MP3 loudness against the -16 LUFS / -1 dBTP target.
-- The donation page uses an email pledge flow until a payment processor is connected.
+- The donation page uses an email pledge flow until a payment processor such as Stripe or PayPal is connected.
 - The annual gathering page describes the Turning Games, symbolic prizes, yearly all-member leader vote, appointed council, service prizes, no-gambling fair-play rules, and generated sundial/fractal hero background.
 
-- The membership signup form assigns a member pseudonym, requires email and phone verification, posts JSON to `data-registration-endpoint` when that attribute is set on `#join-form`, otherwise saves locally and opens an email signup draft. Configure `data-email-code-endpoint`, `data-email-verify-endpoint`, `data-phone-code-endpoint`, and `data-phone-verify-endpoint` for live verification; without them the page uses a labeled local demo code.
-- The member login page requires HTTPS or localhost, redirects `http://` deployments to `https://`, and posts credentials to `data-login-endpoint` on `#login-form`. The backend should set Secure, HttpOnly, SameSite session cookies and send HSTS headers from the host.
+- The membership signup form assigns a member pseudonym, requires email and phone verification, posts JSON to `data-registration-endpoint` when that attribute is set on `#join-form`, otherwise saves locally and opens an email signup draft. Configure `data-email-code-endpoint`, `data-email-verify-endpoint`, `data-phone-code-endpoint`, and `data-phone-verify-endpoint` for live verification; without a send and a verify endpoint for a channel, its code step stays hidden and the form opens an email draft without any check.
+- The member login page requires HTTPS or localhost, redirects `http://` deployments to `https://`, and posts credentials to `data-login-endpoint` on `#login-form`. Until that endpoint is set, the form is switched off and the page tells visitors login is not open; rewrite that text when it opens. The backend should set Secure, HttpOnly, SameSite session cookies, avoid returning long-lived tokens to JavaScript, handle account recovery over HTTPS, and send HSTS headers from the host.
 - The members section uses `assets/images/founding-circle-hot-springs-group.webp` for the hot springs solidarity group portrait, with the PNG source saved beside it.
 
 - Daily affirmation audio files live in `assets/audio/`, with transcripts in `assets/transcripts/`.

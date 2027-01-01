@@ -1009,6 +1009,10 @@ h3 {
   background: #fff8ec;
 }
 
+.verification-panel[hidden] {
+  display: none;
+}
+
 .verification-heading,
 .verification-row {
   display: grid;
@@ -1073,6 +1077,12 @@ h3 {
   color: var(--ink-soft);
   font-size: 0.9rem;
   line-height: 1.4;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
 }
 
 .join-form button:disabled {

@@ -10,6 +10,7 @@
     return;
   }
 
+  const controls = [...form.querySelectorAll("input"), submit];
   const endpoint = form.dataset.loginEndpoint || "";
   const redirectTarget = form.dataset.loginRedirect || "index.html#members";
   const isLocalhost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
@@ -24,24 +25,27 @@
   }
 
   if (!hasSecureTransport) {
-    disableLogin("Login is disabled until this page is served over HTTPS.");
+    disableLogin("Login only works on the secure (https) version of this page.");
   } else if (!endpoint) {
-    disableLogin("Login is HTTPS-ready but disabled until data-login-endpoint is configured.");
+    disableLogin("Member login is not open yet.");
   } else {
-    gate.textContent = "Secure transport detected. Login endpoint is configured.";
+    gate.textContent = "Secure connection. You can log in.";
     gate.classList.add("is-secure");
+    controls.forEach((control) => {
+      control.disabled = false;
+    });
   }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!hasSecureTransport) {
-      status.textContent = "Use HTTPS before submitting login credentials.";
+      status.textContent = "Login only works on the secure (https) version of this page.";
       return;
     }
 
     if (!endpoint) {
-      status.textContent = "Set data-login-endpoint to a secure backend before enabling login.";
+      status.textContent = "Member login is not open yet.";
       return;
     }
 
@@ -79,7 +83,7 @@
       status.textContent = "Login successful. Opening member area.";
       window.location.assign(result.redirectUrl || redirectTarget);
     } catch (error) {
-      status.textContent = "Login failed. Check your credentials or the login endpoint.";
+      status.textContent = "Login failed. Check your email and password, then try again.";
     } finally {
       submit.disabled = false;
       submit.textContent = "Login";
@@ -89,6 +93,8 @@
   function disableLogin(message) {
     gate.textContent = message;
     gate.classList.remove("is-secure");
-    submit.disabled = true;
+    controls.forEach((control) => {
+      control.disabled = true;
+    });
   }
 })();

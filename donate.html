@@ -104,7 +104,7 @@
           <span class="crypto-kicker">Ethereum</span>
           <h3>Donate ETH</h3>
           <p>Use an Ethereum wallet such as MetaMask to prepare a transaction, or copy the address manually.</p>
-          <div class="wallet-address" id="eth-address">Wallet address not configured</div>
+          <div class="wallet-address" id="eth-address">Not open yet</div>
           <label class="crypto-amount">
             Amount in ETH
             <input id="eth-amount" type="number" min="0" step="0.0001" placeholder="0.05">
@@ -120,8 +120,8 @@
         <article class="crypto-card" data-asset="btc">
           <span class="crypto-kicker">Bitcoin</span>
           <h3>Donate BTC</h3>
-          <p>Copy the Bitcoin address into your wallet. A QR code can be added after the final address is configured.</p>
-          <div class="wallet-address" id="btc-address">Wallet address not configured</div>
+          <p>Copy the Bitcoin address into your wallet, or open your wallet app from here.</p>
+          <div class="wallet-address" id="btc-address">Not open yet</div>
           <label class="crypto-amount">
             Amount in BTC
             <input id="btc-amount" type="number" min="0" step="0.00000001" placeholder="0.001">
@@ -134,9 +134,9 @@
         </article>
       </div>
 
-      <div class="crypto-disclosure">
-        <strong>Configuration needed:</strong>
-        <span>Set the real recipient addresses in <code>crypto.js</code> before accepting live donations.</span>
+      <div class="crypto-disclosure" id="crypto-closed-note">
+        <strong>Crypto giving is not open yet.</strong>
+        <span>There is no wallet address to send to, so please do not send ETH or BTC for now.</span>
       </div>
     </section>
 
@@ -146,7 +146,7 @@
           <p class="eyebrow">Pledge form</p>
           <h2 id="pledge-title">Prepare a donation note</h2>
           <p class="section-copy">
-            This form opens an email draft. Connect Stripe, PayPal, or another processor later when official accounts are ready.
+            No payment is taken on this page. Save Pledge keeps your note in this browser only. Email Pledge opens a draft in your mail app, and nothing is sent until you send it.
           </p>
           <label>
             Name

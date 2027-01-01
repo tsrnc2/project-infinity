@@ -114,6 +114,7 @@
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
     </item>
+    <!-- Hidden until the episode 6 MP3 exists. Uncomment here and in podcast.html after rendering it.
     <item>
       <title>6. After the Relapse</title>
       <description>Maya and Amara speak with Father Rowan about relapse, the ordinary pressures that opened the door, what ended the spiral, and how repair begins without shame.</description>
@@ -138,5 +139,6 @@
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
     </item>
+    -->
   </channel>
 </rss>
