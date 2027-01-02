@@ -115,6 +115,10 @@
   color: var(--ink-soft);
 }
 
+.crypto-disclosure[hidden] {
+  display: none;
+}
+
 .crypto-disclosure strong {
   color: var(--night);
 }

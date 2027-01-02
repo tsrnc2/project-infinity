@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <title>Member Login | Religion of Transformation</title>
-  <meta name="description" content="Secure member login for the Religion of Transformation.">
+  <meta name="description" content="Member login for the Religion of Transformation. Login is not open yet.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="complete.css">
   <link rel="stylesheet" href="page.css">
@@ -38,11 +38,11 @@
   <main>
     <section class="page-hero login-hero" aria-labelledby="login-title">
       <div class="page-hero-content">
-        <p class="eyebrow">Secure member access</p>
+        <p class="eyebrow">Member access</p>
         <h1 id="login-title">Member Login</h1>
         <p>
-          Member accounts must be served through HTTPS. The login endpoint should create a secure
-          server-side session cookie; passwords and session tokens should not be stored in this page.
+          Member login is not open yet. You can still sign up, and every public page is open to
+          everyone without an account.
         </p>
       </div>
     </section>
@@ -50,17 +50,16 @@
     <section class="page-section login-section" aria-labelledby="login-form-title">
       <div class="support-grid">
         <article class="subscribe-panel login-context">
-          <p class="eyebrow">Security boundary</p>
-          <h2>HTTPS required</h2>
+          <p class="eyebrow">Open to everyone</p>
+          <h2>What you can do now</h2>
           <p>
-            The browser page checks the current protocol before allowing login. On deployment, the
-            host should also force HTTPS and send HSTS headers.
+            None of these need a login.
           </p>
           <ul class="transparency-list">
-            <li>Use a backend login endpoint over HTTPS.</li>
-            <li>Set session cookies with Secure, HttpOnly, and SameSite protections.</li>
-            <li>Do not return long-lived session tokens to JavaScript.</li>
-            <li>Keep password reset and account recovery behind the same HTTPS boundary.</li>
+            <li><a href="almanac.html">Read today's page in the Almanac</a></li>
+            <li><a href="symbols.html">Explore the symbol system</a></li>
+            <li><a href="podcast.html">Listen to the podcast</a></li>
+            <li><a href="index.html#join">Fill in the membership signup form</a></li>
           </ul>
         </article>
 
@@ -70,29 +69,29 @@
             <h2 id="login-form-title">Sign in</h2>
           </div>
 
-          <div class="https-gate" id="https-gate" role="status" aria-live="polite"></div>
+          <div class="https-gate" id="https-gate" role="status" aria-live="polite">Member login is not open yet.</div>
 
           <label>
             Email
-            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required disabled>
           </label>
           <label>
             Password
-            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required disabled>
           </label>
           <label class="consent-check">
-            <input id="remember-device" name="rememberDevice" type="checkbox">
+            <input id="remember-device" name="rememberDevice" type="checkbox" disabled>
             <span>Remember this device only on a private device you control.</span>
           </label>
 
           <div class="form-actions">
-            <button class="button primary" id="login-submit" type="submit">Login</button>
-            <a class="button secondary" href="index.html#join">Create Account</a>
+            <button class="button primary" id="login-submit" type="submit" disabled>Login</button>
+            <a class="button secondary" href="index.html#join">Membership Signup</a>
           </div>
           <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
 
           <p class="login-help">
-            Account recovery should be handled by the backend through a verified email or phone flow.
+            There is no password to enter or recover until login opens.
           </p>
         </form>
       </div>

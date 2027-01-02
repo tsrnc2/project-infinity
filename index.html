@@ -999,8 +999,8 @@
         <p class="eyebrow">Membership signup</p>
         <h2 id="join-title">Become a member</h2>
         <p>
-          Sign up to begin the member path. The form can submit to a configured registration endpoint,
-          saves a local draft, and keeps the email draft available as a fallback.
+          Fill in the form to begin the member path. Sign Up opens a draft in your mail app, and
+          nothing is sent until you send it. A copy of your answers stays in this browser.
         </p>
       </div>
       <form class="join-form" id="join-form" data-registration-endpoint="" data-registration-kind="membership" data-email-code-endpoint="" data-email-verify-endpoint="" data-phone-code-endpoint="" data-phone-verify-endpoint="">
@@ -1012,7 +1012,7 @@
           Email
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         </label>
-        <div class="verification-panel" data-verification-panel="email">
+        <div class="verification-panel" data-verification-panel="email" hidden>
           <div class="verification-heading">
             <strong>Email verification</strong>
             <span id="email-verification-state">Unverified</span>
@@ -1022,13 +1022,13 @@
             <input id="email-code" name="emailCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="6-digit code" aria-label="Email verification code">
             <button class="button secondary verification-confirm" id="email-verify-button" type="button">Verify Email</button>
           </div>
-          <p class="verification-note" id="email-verification-status" role="status" aria-live="polite">A code is required before signup. Configure endpoints for live delivery.</p>
+          <p class="verification-note" id="email-verification-status" role="status" aria-live="polite">A code is required before signup.</p>
         </div>
         <label>
           Phone number
           <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required>
         </label>
-        <div class="verification-panel" data-verification-panel="phone">
+        <div class="verification-panel" data-verification-panel="phone" hidden>
           <div class="verification-heading">
             <strong>Phone verification</strong>
             <span id="phone-verification-state">Unverified</span>
@@ -1038,7 +1038,7 @@
             <input id="phone-code" name="phoneCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="6-digit code" aria-label="Phone verification code">
             <button class="button secondary verification-confirm" id="phone-verify-button" type="button">Verify Phone</button>
           </div>
-          <p class="verification-note" id="phone-verification-status" role="status" aria-live="polite">A code is required before signup. Configure endpoints for live SMS delivery.</p>
+          <p class="verification-note" id="phone-verification-status" role="status" aria-live="polite">A code is required before signup.</p>
         </div>
         <label>
           Preferred public name
@@ -1074,7 +1074,7 @@
         </label>
         <label class="consent-check">
           <input id="registration-consent" name="consent" type="checkbox" required>
-          <span>I consent to receive email and phone verification messages about membership, understand participation is voluntary, and understand I can leave or unsubscribe at any time. Message and data rates may apply.</span>
+          <span>I consent to be contacted by email or phone about this membership signup, understand participation is voluntary, and understand I can leave or unsubscribe at any time. Message and data rates may apply.</span>
         </label>
         <div class="form-actions">
           <button class="button primary" type="submit">Sign Up</button>

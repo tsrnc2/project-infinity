@@ -149,6 +149,8 @@
 
 .episode-actions .button.secondary,
 .subscribe-actions .button.secondary,
+.donation-card .button.secondary,
+.login-form .button.secondary,
 .donation-actions .button.secondary {
   color: var(--ink);
   background: #eadbc7;
